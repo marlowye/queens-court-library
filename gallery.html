@@ -1,1 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#190b10">
+  <meta name="description" content="The Royal Gallery — portraits and private collections of the Queen's Court.">
+
+  <title>The Royal Gallery — Queen's Court</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .gallery-page {
+      max-width: 1100px;
+      width: 92%;
+      margin: 55px auto;
+      padding: 25px;
+      background: rgba(9, 6, 7, 0.94);
+      border: 1px solid rgba(155, 118, 80, 0.4);
+      color: var(--parchment);
+    }
+
+    .gallery-header {
+      text-align: center;
+      padding: 65px 15px 45px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .gallery-header .eyebrow {
+      color: var(--gold);
+      font-size: 10px;
+      letter-spacing: 4px;
+    }
+
+    .gallery-header h1 {
+      margin: 20px 0 12px;
+      color: var(--gold);
+      font-family: "Playfair Display", serif;
+      font-size: clamp(38px, 7vw, 65px);
+      font-weight: 400;
+    }
+
+    .gallery-header h1 span {
+      font-style: italic;
+    }
+
+    .gallery-header p:last-child {
+      color: var(--muted);
+      font-style: italic;
+      font-size: 17px;
+    }
+
+    .gallery-intro {
+      max-width: 650px;
+      margin: 30px auto 65px;
+      text-align: center;
+      color: var(--muted);
+      line-height: 1.8;
+    }
+
+    .gallery-collection {
+      margin: 55px 0 75px;
+    }
+
+    .gallery-collection-heading {
+      margin-bottom: 25px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .gallery-collection-heading span {
+      color: var(--gold);
+      font-size: 9px;
+      letter-spacing: 3px;
+    }
+
+    .gallery-collection-heading h2 {
+      margin-top: 8px;
+      color: var(--parchment);
+      font-family: "Playfair Display", serif;
+      font-size: 29px;
+      font-weight: 400;
+    }
+
+    .gallery-collection-heading p {
+      margin-top: 7px;
+      color: var(--muted);
+      font-size: 14px;
+      font-style: italic;
+    }
+
+    .character-gallery {
+      margin: 35px 0 50px;
+    }
+
+    .character-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 15px;
+      margin-bottom: 15px;
+    }
+
+    .character-heading h3 {
+      color: var(--gold);
+      font-family: "Cormorant Garamond", serif;
+      font-size: 25px;
+      font-weight: 500;
+    }
+
+    .character-heading span {
+      color: var(--muted);
+      font-size: 9px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .gallery-track {
+      display: flex;
+      gap: 15px;
+      overflow-x: auto;
+      padding: 5px 2px 18px;
+      scroll-behavior: smooth;
+      scrollbar-width: thin;
+      scrollbar-color: var(--antique-gold) var(--dark);
+      cursor: grab;
+    }
+
+    .gallery-track:active {
+      cursor: grabbing;
+    }
+
+    .gallery-track img {
+      flex: 0 0 210px;
+      width: 210px;
+      height: 280px;
+      object-fit: cover;
+      border: 1px solid rgba(198, 164, 107, 0.35);
+      filter: saturate(0.8);
+      transition: 0.35s ease;
+      cursor: zoom-in;
+    }
+
+    .gallery-track img:hover {
+      filter: saturate(1);
+      border-color: var(--gold);
+      transform: translateY(-4px);
+    }
+
+    .gallery-caption {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 12px;
+      font-style: italic;
+    }
+
+    .gallery-empty {
+      min-width: 210px;
+      height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      border: 1px dashed rgba(198, 164, 107, 0.35);
+      color: var(--muted);
+      text-align: center;
+      font-style: italic;
+      font-size: 14px;
+    }
+
+    .gallery-divider {
+      margin: 45px 0;
+      color: var(--gold);
+      text-align: center;
+      letter-spacing: 8px;
+    }
+
+    .gallery-footer {
+      margin-top: 70px;
+      padding: 30px 10px 15px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .gallery-footer a {
+      display: inline-block;
+      margin-top: 15px;
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+
+    .gallery-lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(5, 3, 4, 0.94);
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+    }
+
+    .gallery-lightbox.active {
+      display: flex;
+    }
+
+    .gallery-lightbox img {
+      max-width: 90%;
+      max-height: 85vh;
+      object-fit: contain;
+      border: 1px solid var(--gold);
+      box-shadow: 0 0 35px rgba(0,0,0,0.7);
+    }
+
+    .gallery-lightbox button {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      background: none;
+      border: none;
+      color: var(--gold);
+      font-size: 35px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 600px) {
+      .gallery-page {
+        width: 96%;
+        padding: 15px;
+        margin: 25px auto;
+      }
+
+      .gallery-track img,
+      .gallery-empty {
+        flex-basis: 165px;
+        width: 165px;
+        height: 230px;
+      }
+
+      .character-heading {
+        flex-direction: column;
+        gap: 3px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="page-frame">
+
+    <header class="site-header">
+      <a class="brand" href="index.html">
+        <span class="brand-symbol">♛</span>
+        <span>QUEEN'S COURT</span>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle"
+        aria-label="Toggle navigation" aria-expanded="false">
+        ☰
+      </button>
+
+      <nav class="main-nav" id="mainNav">
+        <a href="index.html">Home</a>
+        <a href="index.html#collections">Collections</a>
+        <a href="index.html#about">The Library</a>
+        <a href="surviving-the-court.html">Surviving the Court</a>
+        <a href="https://janitorai.com/profiles/26d31e8e-4937-4b23-85c8-9aed5fa2b027_profile-of-marlowye"
+          target="_blank" rel="noopener noreferrer">The Court</a>
+        <a href="about.html">About the Queen</a>
+      </nav>
+    </header>
+
+    <main class="gallery-page">
+
+      <section class="gallery-header">
+        <p class="eyebrow">THE PRIVATE COLLECTIONS OF THE COURT</p>
+        <h1>The Royal <span>Gallery</span></h1>
+        <p>Every face has a story. Every portrait keeps a secret.</p>
+      </section>
+
+      <p class="gallery-intro">
+        Some faces are remembered. Others are better left forgotten.
+        Within these walls, every portrait belongs to someone —
+        and every collection holds a story worth uncovering.
+      </p>
+
+      <section class="gallery-collection">
+        <div class="gallery-collection-heading">
+          <span>DISTRICT I · ASHBOURNE</span>
+          <h2>The Rose Chronicles</h2>
+          <p>Born into legacies they never chose.</p>
+        </div>
+
+        <!-- CHARACTER COLLECTION: Replace the placeholders with portraits. -->
+        <article class="character-gallery">
+          <div class="character-heading">
+            <h3>Character Name</h3>
+            <span>House / Family Name</span>
+          </div>
+
+          <div class="gallery-track">
+            <div class="gallery-empty">Portrait I<br>Awaiting archival record</div>
+            <div class="gallery-empty">Portrait II<br>Awaiting archival record</div>
+            <div class="gallery-empty">Portrait III<br>Awaiting archival record</div>
+          </div>
+
+          <p class="gallery-caption">A private collection of portraits.</p>
+        </article>
+
+      </section>
+
+      <div class="gallery-divider">✦ ♛ ✦</div>
+
+      <section class="gallery-collection">
+        <div class="gallery-collection-heading">
+          <span>DISTRICT II · ASHBOURNE</span>
+          <h2>The Moonlit Chronicles</h2>
+          <p>Born into legacies they might have chosen.</p>
+        </div>
+
+        <!-- CHARACTER COLLECTION: Replace the placeholders with portraits. -->
+        <article class="character-gallery">
+          <div class="character-heading">
+            <h3>Character Name</h3>
+            <span>House / Family Name</span>
+          </div>
+
+          <div class="gallery-track">
+            <div class="gallery-empty">Portrait I<br>Awaiting archival record</div>
+            <div class="gallery-empty">Portrait II<br>Awaiting archival record</div>
+            <div class="gallery-empty">Portrait III<br>Awaiting archival record</div>
+          </div>
+
+          <p class="gallery-caption">A private collection of portraits.</p>
+        </article>
+
+      </section>
+
+      <footer class="gallery-footer">
+        <p>Not every portrait deserves to be remembered.</p>
+        <a href="index.html">RETURN TO THE ROYAL LIBRARY</a>
+      </footer>
+
+    </main>
+
+  </div>
+
+  <div class="gallery-lightbox" id="galleryLightbox">
+    <button id="closeLightbox" aria-label="Close image">×</button>
+    <img id="lightboxImage" src="" alt="Enlarged portrait">
+  </div>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const mainNav = document.getElementById("mainNav");
+
+    if (menuToggle && mainNav) {
+      menuToggle.addEventListener("click", () => {
+        const isOpen = mainNav.classList.toggle("open");
+        menuToggle.setAttribute("aria-expanded", isOpen);
+        menuToggle.textContent = isOpen ? "✕" : "☰";
+      });
+    }
+
+    const lightbox = document.getElementById("galleryLightbox");
+    const lightboxImage = document.getElementById("lightboxImage");
+    const closeLightbox = document.getElementById("closeLightbox");
+
+    document.querySelectorAll(".gallery-track img").forEach(image => {
+      image.addEventListener("click", () => {
+        lightboxImage.src = image.src;
+        lightbox.classList.add("active");
+      });
+    });
+
+    function closeGalleryLightbox() {
+      lightbox.classList.remove("active");
+      lightboxImage.src = "";
+    }
+
+    closeLightbox.addEventListener("click", closeGalleryLightbox);
+
+    lightbox.addEventListener("click", event => {
+      if (event.target === lightbox) closeGalleryLightbox();
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") closeGalleryLightbox();
+    });
+  </script>
+
+</body>
+</html>
 
