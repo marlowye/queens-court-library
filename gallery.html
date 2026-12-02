@@ -248,21 +248,183 @@
       }
     }
     
-.gallery-category {
-  margin-top: 35px;
+
+/* ROYAL PHOTOGRAPHIC ARCHIVE */
+
+.archive-card {
+  position: relative;
+  min-height: 310px;
+  margin: 100px auto 65px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
 }
 
-.gallery-category h4 {
-  color: var(--gold);
+.archive-folder {
+  position: relative;
+  z-index: 2;
+  width: 280px;
+  min-height: 165px;
+  padding: 35px 22px 20px;
+  border: 1px solid var(--gold);
+  border-radius: 3px 5px 7px 7px;
+  background: linear-gradient(145deg, #51232d, #241017);
+  color: var(--parchment);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  box-shadow: 0 12px 30px rgba(0,0,0,.35);
+  transition: background .3s, transform .3s;
+}
+
+.folder-tab {
+  position: absolute;
+  width: 105px;
+  height: 17px;
+  top: -16px;
+  left: -1px;
+  background: #51232d;
+  border: 1px solid var(--gold);
+  border-bottom: none;
+  border-radius: 4px 5px 0 0;
+}
+
+.folder-title {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 1.5rem;
-  font-weight: 500;
-  margin-bottom: 15px;
-  letter-spacing: 1px;
+  font-size: 1.7rem;
+  color: var(--gold);
 }
 
-.gallery-category .gallery-track {
-  margin-top: 0;
+.folder-subtitle,
+.folder-count,
+.folder-open {
+  font-size: .62rem;
+  letter-spacing: 1.5px;
+  margin-top: 8px;
+  color: var(--parchment);
+}
+
+.folder-open {
+  color: var(--gold);
+  margin-top: 17px;
+}
+
+.archive-photos {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.archive-photos img {
+  position: absolute;
+  width: 125px;
+  height: 165px;
+  object-fit: cover;
+  border: 5px solid #e5d7c3;
+  background: #e5d7c3;
+  box-shadow: 0 8px 25px rgba(0,0,0,.5);
+  opacity: 0;
+  left: 50%;
+  bottom: 80px;
+  cursor: pointer;
+  transition: transform .55s ease, opacity .4s ease;
+}
+
+.archive-photos img:nth-child(1) {
+  transform: translate(-50%, 50px) rotate(-18deg);
+}
+
+.archive-photos img:nth-child(2) {
+  transform: translate(-50%, 50px) rotate(-9deg);
+}
+
+.archive-photos img:nth-child(3) {
+  transform: translate(-50%, 50px) rotate(0deg);
+}
+
+.archive-photos img:nth-child(4) {
+  transform: translate(-50%, 50px) rotate(9deg);
+}
+
+.archive-photos img:nth-child(5) {
+  transform: translate(-50%, 50px) rotate(18deg);
+}
+
+.archive-card:hover .archive-photos,
+.archive-card.is-open .archive-photos {
+  pointer-events: auto;
+}
+
+.archive-card:hover .archive-photos img,
+.archive-card.is-open .archive-photos img {
+  opacity: 1;
+}
+
+.archive-card:hover .archive-photos img:nth-child(1),
+.archive-card.is-open .archive-photos img:nth-child(1) {
+  transform: translate(-190%, -20px) rotate(-17deg);
+}
+
+.archive-card:hover .archive-photos img:nth-child(2),
+.archive-card.is-open .archive-photos img:nth-child(2) {
+  transform: translate(-125%, -65px) rotate(-9deg);
+}
+
+.archive-card:hover .archive-photos img:nth-child(3),
+.archive-card.is-open .archive-photos img:nth-child(3) {
+  transform: translate(-50%, -85px) rotate(0deg);
+}
+
+.archive-card:hover .archive-photos img:nth-child(4),
+.archive-card.is-open .archive-photos img:nth-child(4) {
+  transform: translate(25%, -65px) rotate(9deg);
+}
+
+.archive-card:hover .archive-photos img:nth-child(5),
+.archive-card.is-open .archive-photos img:nth-child(5) {
+  transform: translate(90%, -20px) rotate(17deg);
+}
+
+.archive-folder:hover {
+  background: linear-gradient(145deg, #692d39, #32151f);
+}
+
+@media (max-width: 600px) {
+  .archive-card {
+    min-height: 350px;
+  }
+
+  .archive-photos img {
+    width: 85px;
+    height: 120px;
+  }
+
+  .archive-card:hover .archive-photos img:nth-child(1),
+  .archive-card.is-open .archive-photos img:nth-child(1) {
+    transform: translate(-155%, -15px) rotate(-15deg);
+  }
+
+  .archive-card:hover .archive-photos img:nth-child(2),
+  .archive-card.is-open .archive-photos img:nth-child(2) {
+    transform: translate(-105%, -65px) rotate(-8deg);
+  }
+
+  .archive-card:hover .archive-photos img:nth-child(3),
+  .archive-card.is-open .archive-photos img:nth-child(3) {
+    transform: translate(-50%, -85px);
+  }
+
+  .archive-card:hover .archive-photos img:nth-child(4),
+  .archive-card.is-open .archive-photos img:nth-child(4) {
+    transform: translate(5%, -65px) rotate(8deg);
+  }
+
+  .archive-card:hover .archive-photos img:nth-child(5),
+  .archive-card.is-open .archive-photos img:nth-child(5) {
+    transform: translate(55%, -15px) rotate(15deg);
+  }
 }
 
   </style>
@@ -318,39 +480,41 @@
 
          
 <!-- ETHAN WYCLIFFE -->
-<article class="character-gallery">
-  <div class="character-heading">
-    <h3>Ethan Wycliffe</h3>
-    <span>House Wycliffe</span>
+
+<article class="character-gallery archive-card">
+
+  <div class="archive-photos">
+    <img src="assets/gallery/ethan-wycliffe-01.jpeg"
+         alt="Ethan Wycliffe — Photograph 1"
+         onclick="event.stopPropagation(); openLightbox(this)">
+
+    <img src="assets/gallery/ethan-wycliffe-02.jpeg"
+         alt="Ethan Wycliffe — Photograph 2"
+         onclick="event.stopPropagation(); openLightbox(this)">
+
+    <img src="assets/gallery/ethan-wycliffe-03.jpeg"
+         alt="Ethan Wycliffe — Photograph 3"
+         onclick="event.stopPropagation(); openLightbox(this)">
+
+    <img src="assets/gallery/ethan-wycliffe-04.jpeg"
+         alt="Ethan Wycliffe — Photograph 4"
+         onclick="event.stopPropagation(); openLightbox(this)">
+
+    <img src="assets/gallery/ethan-wycliffe-05.png"
+         alt="Ethan Wycliffe — Photograph 5"
+         onclick="event.stopPropagation(); openLightbox(this)">
   </div>
 
-  <p class="gallery-caption">
-    Personal Gallery — Portraits, friendships & fragments of everyday life.
-  </p>
+  <button class="archive-folder" onclick="toggleArchive(this)" aria-expanded="false">
+    <span class="folder-tab"></span>
+    <span class="folder-title">Ethan Wycliffe</span>
+    <span class="folder-subtitle">HOUSE WYCLIFFE · PERSONAL ARCHIVE</span>
+    <span class="folder-count">05 PHOTOGRAPHS</span>
+    <span class="folder-open">OPEN ARCHIVE</span>
+  </button>
 
-  <div class="gallery-category">
-    <h4>Portraits</h4>
-    <div class="gallery-track">
-      <img src="assets/gallery/ethan-wycliffe-01.jpeg" alt="Ethan Wycliffe — Portrait I" onclick="openLightbox(this)">
-      <img src="assets/gallery/ethan-wycliffe-02.jpeg" alt="Ethan Wycliffe — Portrait II" onclick="openLightbox(this)">
-    </div>
-  </div>
-
-  <div class="gallery-category">
-    <h4>Friends</h4>
-    <div class="gallery-track">
-      <img src="assets/gallery/ethan-wycliffe-03.jpeg" alt="Ethan Wycliffe — Friends I" onclick="openLightbox(this)">
-    </div>
-  </div>
-
-  <div class="gallery-category">
-    <h4>Everyday Life</h4>
-    <div class="gallery-track">
-      <img src="assets/gallery/ethan-wycliffe-04.jpeg" alt="Ethan Wycliffe — Everyday Life I" onclick="openLightbox(this)">
-      <img src="assets/gallery/ethan-wycliffe-05.png" alt="Ethan Wycliffe — Everyday Life II" onclick="openLightbox(this)">
-    </div>
-  </div>
 </article>
+
 
       <div class="gallery-divider">✦ ♛ ✦</div>
 
@@ -430,6 +594,14 @@
     document.addEventListener("keydown", event => {
       if (event.key === "Escape") closeGalleryLightbox();
     });
+
+    
+function toggleArchive(button) {
+  const archive = button.closest('.archive-card');
+  const isOpen = archive.classList.toggle('is-open');
+
+  button.setAttribute('aria-expanded', isOpen);
+}
   </script>
 
 </body>
