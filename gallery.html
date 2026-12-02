@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -11,8 +12,12 @@
   <link rel="stylesheet" href="style.css">
 
   <style>
+    /* =====================================
+       ROYAL GALLERY — GENERAL STRUCTURE
+    ===================================== */
+
     .gallery-page {
-      max-width: 1100px;
+      max-width: 1150px;
       width: 92%;
       margin: 55px auto;
       padding: 25px;
@@ -59,12 +64,16 @@
       line-height: 1.8;
     }
 
+    /* =====================================
+       DISTRICTS
+    ===================================== */
+
     .gallery-collection {
       margin: 55px 0 75px;
     }
 
     .gallery-collection-heading {
-      margin-bottom: 25px;
+      margin-bottom: 35px;
       padding-bottom: 18px;
       border-bottom: 1px solid var(--line);
     }
@@ -90,91 +99,163 @@
       font-style: italic;
     }
 
-    .character-gallery {
-      margin: 35px 0 50px;
-    }
-
-    .character-heading {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 15px;
-      margin-bottom: 15px;
-    }
-
-    .character-heading h3 {
-      color: var(--gold);
-      font-family: "Cormorant Garamond", serif;
-      font-size: 25px;
-      font-weight: 500;
-    }
-
-    .character-heading span {
-      color: var(--muted);
-      font-size: 9px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-    }
-
-    .gallery-track {
-      display: flex;
-      gap: 15px;
-      overflow-x: auto;
-      padding: 5px 2px 18px;
-      scroll-behavior: smooth;
-      scrollbar-width: thin;
-      scrollbar-color: var(--antique-gold) var(--dark);
-      cursor: grab;
-    }
-
-    .gallery-track:active {
-      cursor: grabbing;
-    }
-
-    .gallery-track img {
-      flex: 0 0 210px;
-      width: 210px;
-      height: 280px;
-      object-fit: cover;
-      border: 1px solid rgba(198, 164, 107, 0.35);
-      filter: saturate(0.8);
-      transition: 0.35s ease;
-      cursor: zoom-in;
-    }
-
-    .gallery-track img:hover {
-      filter: saturate(1);
-      border-color: var(--gold);
-      transform: translateY(-4px);
-    }
-
-    .gallery-caption {
-      margin-top: 12px;
-      color: var(--muted);
-      font-size: 12px;
-      font-style: italic;
-    }
-
-    .gallery-empty {
-      min-width: 210px;
-      height: 280px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      border: 1px dashed rgba(198, 164, 107, 0.35);
-      color: var(--muted);
-      text-align: center;
-      font-style: italic;
-      font-size: 14px;
-    }
-
     .gallery-divider {
-      margin: 45px 0;
+      margin: 55px 0;
       color: var(--gold);
       text-align: center;
       letter-spacing: 8px;
     }
+
+    /* =====================================
+       CHARACTER ARCHIVE GRID
+    ===================================== */
+
+    .character-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 35px;
+      align-items: start;
+    }
+
+    .archive-card {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 15px 10px 25px;
+      position: relative;
+    }
+
+    /* =====================================
+       PHOTOGRAPHS
+    ===================================== */
+
+    .archive-photos {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 9px;
+
+      max-height: 0;
+      margin-bottom: 0;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+
+      transform: translateY(25px);
+      transition:
+        max-height .65s ease,
+        opacity .4s ease,
+        transform .5s ease,
+        margin .4s ease;
+    }
+
+    .archive-photos img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      padding: 4px;
+      background: #e5d7c3;
+      border: 1px solid var(--antique-gold);
+      box-shadow: 0 7px 18px rgba(0, 0, 0, .4);
+      filter: saturate(.82);
+      cursor: zoom-in;
+      transition: filter .3s ease, transform .3s ease;
+    }
+
+    .archive-photos img:hover {
+      filter: saturate(1);
+      transform: translateY(-5px);
+      z-index: 2;
+    }
+
+    /* Open archive */
+
+    .archive-card:hover .archive-photos,
+    .archive-card.is-open .archive-photos,
+    .archive-card:focus-within .archive-photos {
+      max-height: 1100px;
+      margin-bottom: 25px;
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    /* =====================================
+       ARCHIVE FOLDER
+    ===================================== */
+
+    .archive-folder {
+      position: relative;
+      z-index: 2;
+      width: min(100%, 280px);
+      min-height: 165px;
+      padding: 35px 22px 20px;
+
+      border: 1px solid var(--gold);
+      border-radius: 3px 5px 7px 7px;
+      background: linear-gradient(145deg, #51232d, #241017);
+      color: var(--parchment);
+
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, .35);
+      transition: background .3s ease, transform .3s ease;
+    }
+
+    .archive-folder:hover {
+      background: linear-gradient(145deg, #692d39, #32151f);
+      transform: translateY(-3px);
+    }
+
+    .folder-tab {
+      position: absolute;
+      width: 105px;
+      height: 17px;
+      top: -16px;
+      left: -1px;
+      background: #51232d;
+      border: 1px solid var(--gold);
+      border-bottom: none;
+      border-radius: 4px 5px 0 0;
+    }
+
+    .folder-title {
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.7rem;
+      color: var(--gold);
+    }
+
+    .folder-subtitle,
+    .folder-count,
+    .folder-open {
+      margin-top: 8px;
+      color: var(--parchment);
+      font-size: .62rem;
+      letter-spacing: 1.5px;
+    }
+
+    .folder-count {
+      color: var(--muted);
+    }
+
+    .folder-open {
+      margin-top: 17px;
+      color: var(--gold);
+    }
+
+    .archive-folder[aria-expanded="true"] .folder-open::after {
+      content: " · CLOSE ARCHIVE";
+    }
+
+    /* =====================================
+       DIVIDER AND FOOTER
+    ===================================== */
 
     .gallery-footer {
       margin-top: 70px;
@@ -194,12 +275,20 @@
       letter-spacing: 2px;
     }
 
+    .gallery-footer a:hover {
+      color: var(--parchment);
+    }
+
+    /* =====================================
+       LIGHTBOX
+    ===================================== */
+
     .gallery-lightbox {
       display: none;
       position: fixed;
       inset: 0;
       z-index: 9999;
-      background: rgba(5, 3, 4, 0.94);
+      background: rgba(5, 3, 4, .95);
       align-items: center;
       justify-content: center;
       padding: 30px;
@@ -214,19 +303,23 @@
       max-height: 85vh;
       object-fit: contain;
       border: 1px solid var(--gold);
-      box-shadow: 0 0 35px rgba(0,0,0,0.7);
+      box-shadow: 0 0 35px rgba(0, 0, 0, .7);
     }
 
     .gallery-lightbox button {
       position: absolute;
-      top: 20px;
-      right: 30px;
+      top: 15px;
+      right: 25px;
       background: none;
       border: none;
       color: var(--gold);
-      font-size: 35px;
+      font-size: 38px;
       cursor: pointer;
     }
+
+    /* =====================================
+       MOBILE
+    ===================================== */
 
     @media (max-width: 600px) {
       .gallery-page {
@@ -235,198 +328,60 @@
         margin: 25px auto;
       }
 
-      .gallery-track img,
-      .gallery-empty {
-        flex-basis: 165px;
-        width: 165px;
-        height: 230px;
+      .gallery-header {
+        padding: 45px 8px 35px;
       }
 
-      .character-heading {
-        flex-direction: column;
-        gap: 3px;
+      .gallery-intro {
+        margin-bottom: 45px;
+      }
+
+      .character-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+
+      .archive-card {
+        padding: 15px 5px 25px;
+      }
+
+      .archive-photos {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 7px;
+      }
+
+      .archive-photos img {
+        padding: 3px;
+      }
+
+      .archive-card:hover .archive-photos,
+      .archive-card.is-open .archive-photos,
+      .archive-card:focus-within .archive-photos {
+        max-height: 1500px;
+      }
+
+      .archive-folder {
+        width: min(100%, 280px);
+      }
+
+      .gallery-lightbox {
+        padding: 15px;
+      }
+
+      .gallery-lightbox img {
+        max-width: 96%;
+        max-height: 80vh;
       }
     }
-    
 
-/* ROYAL PHOTOGRAPHIC ARCHIVE */
-
-.archive-card {
-  position: relative;
-  min-height: 310px;
-  margin: 100px auto 65px;
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-}
-
-.archive-folder {
-  position: relative;
-  z-index: 2;
-  width: 280px;
-  min-height: 165px;
-  padding: 35px 22px 20px;
-  border: 1px solid var(--gold);
-  border-radius: 3px 5px 7px 7px;
-  background: linear-gradient(145deg, #51232d, #241017);
-  color: var(--parchment);
-  cursor: pointer;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  box-shadow: 0 12px 30px rgba(0,0,0,.35);
-  transition: background .3s, transform .3s;
-}
-
-.folder-tab {
-  position: absolute;
-  width: 105px;
-  height: 17px;
-  top: -16px;
-  left: -1px;
-  background: #51232d;
-  border: 1px solid var(--gold);
-  border-bottom: none;
-  border-radius: 4px 5px 0 0;
-}
-
-.folder-title {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.7rem;
-  color: var(--gold);
-}
-
-.folder-subtitle,
-.folder-count,
-.folder-open {
-  font-size: .62rem;
-  letter-spacing: 1.5px;
-  margin-top: 8px;
-  color: var(--parchment);
-}
-
-.folder-open {
-  color: var(--gold);
-  margin-top: 17px;
-}
-
-.archive-photos {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.archive-photos img {
-  position: absolute;
-  width: 125px;
-  height: 165px;
-  object-fit: cover;
-  border: 5px solid #e5d7c3;
-  background: #e5d7c3;
-  box-shadow: 0 8px 25px rgba(0,0,0,.5);
-  opacity: 0;
-  left: 50%;
-  bottom: 80px;
-  cursor: pointer;
-  transition: transform .55s ease, opacity .4s ease;
-}
-
-.archive-photos img:nth-child(1) {
-  transform: translate(-50%, 50px) rotate(-18deg);
-}
-
-.archive-photos img:nth-child(2) {
-  transform: translate(-50%, 50px) rotate(-9deg);
-}
-
-.archive-photos img:nth-child(3) {
-  transform: translate(-50%, 50px) rotate(0deg);
-}
-
-.archive-photos img:nth-child(4) {
-  transform: translate(-50%, 50px) rotate(9deg);
-}
-
-.archive-photos img:nth-child(5) {
-  transform: translate(-50%, 50px) rotate(18deg);
-}
-
-.archive-card:hover .archive-photos,
-.archive-card.is-open .archive-photos {
-  pointer-events: auto;
-}
-
-.archive-card:hover .archive-photos img,
-.archive-card.is-open .archive-photos img {
-  opacity: 1;
-}
-
-.archive-card:hover .archive-photos img:nth-child(1),
-.archive-card.is-open .archive-photos img:nth-child(1) {
-  transform: translate(-190%, -20px) rotate(-17deg);
-}
-
-.archive-card:hover .archive-photos img:nth-child(2),
-.archive-card.is-open .archive-photos img:nth-child(2) {
-  transform: translate(-125%, -65px) rotate(-9deg);
-}
-
-.archive-card:hover .archive-photos img:nth-child(3),
-.archive-card.is-open .archive-photos img:nth-child(3) {
-  transform: translate(-50%, -85px) rotate(0deg);
-}
-
-.archive-card:hover .archive-photos img:nth-child(4),
-.archive-card.is-open .archive-photos img:nth-child(4) {
-  transform: translate(25%, -65px) rotate(9deg);
-}
-
-.archive-card:hover .archive-photos img:nth-child(5),
-.archive-card.is-open .archive-photos img:nth-child(5) {
-  transform: translate(90%, -20px) rotate(17deg);
-}
-
-.archive-folder:hover {
-  background: linear-gradient(145deg, #692d39, #32151f);
-}
-
-@media (max-width: 600px) {
-  .archive-card {
-    min-height: 350px;
-  }
-
-  .archive-photos img {
-    width: 85px;
-    height: 120px;
-  }
-
-  .archive-card:hover .archive-photos img:nth-child(1),
-  .archive-card.is-open .archive-photos img:nth-child(1) {
-    transform: translate(-155%, -15px) rotate(-15deg);
-  }
-
-  .archive-card:hover .archive-photos img:nth-child(2),
-  .archive-card.is-open .archive-photos img:nth-child(2) {
-    transform: translate(-105%, -65px) rotate(-8deg);
-  }
-
-  .archive-card:hover .archive-photos img:nth-child(3),
-  .archive-card.is-open .archive-photos img:nth-child(3) {
-    transform: translate(-50%, -85px);
-  }
-
-  .archive-card:hover .archive-photos img:nth-child(4),
-  .archive-card.is-open .archive-photos img:nth-child(4) {
-    transform: translate(5%, -65px) rotate(8deg);
-  }
-
-  .archive-card:hover .archive-photos img:nth-child(5),
-  .archive-card.is-open .archive-photos img:nth-child(5) {
-    transform: translate(55%, -15px) rotate(15deg);
-  }
-}
-
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
   </style>
 </head>
 
@@ -434,14 +389,22 @@
 
   <div class="page-frame">
 
+    <!-- =================================
+         SITE HEADER
+    ================================== -->
+
     <header class="site-header">
+
       <a class="brand" href="index.html">
         <span class="brand-symbol">♛</span>
         <span>QUEEN'S COURT</span>
       </a>
 
-      <button class="menu-toggle" id="menuToggle"
-        aria-label="Toggle navigation" aria-expanded="false">
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Toggle navigation"
+        aria-expanded="false">
         ☰
       </button>
 
@@ -451,11 +414,20 @@
         <a href="gallery.html">Gallery</a>
         <a href="index.html#about">The Library</a>
         <a href="surviving-the-court.html">Surviving the Court</a>
-        <a href="https://janitorai.com/profiles/26d31e8e-4937-4b23-85c8-9aed5fa2b027_profile-of-marlowye"
-          target="_blank" rel="noopener noreferrer">The Court</a>
+        <a
+          href="https://janitorai.com/profiles/26d31e8e-4937-4b23-85c8-9aed5fa2b027_profile-of-marlowye"
+          target="_blank"
+          rel="noopener noreferrer">
+          The Court
+        </a>
         <a href="about.html">About the Queen</a>
       </nav>
+
     </header>
+
+    <!-- =================================
+         MAIN GALLERY
+    ================================== -->
 
     <main class="gallery-page">
 
@@ -471,77 +443,111 @@
         and every collection holds a story worth uncovering.
       </p>
 
+      <!-- =================================
+           DISTRICT I — ROSE CHRONICLES
+      ================================== -->
+
       <section class="gallery-collection">
+
         <div class="gallery-collection-heading">
           <span>DISTRICT I · ASHBOURNE</span>
           <h2>The Rose Chronicles</h2>
           <p>Born into legacies they never chose.</p>
         </div>
 
-         
-<!-- ETHAN WYCLIFFE -->
+        <div class="character-grid">
 
-<article class="character-gallery archive-card">
+          <!-- BEAU KENSINGTON -->
 
-  <div class="archive-photos">
-    <img src="assets/gallery/ethan-wycliffe-01.jpeg"
-         alt="Ethan Wycliffe — Photograph 1"
-         onclick="event.stopPropagation(); openLightbox(this)">
+          <article class="character-gallery archive-card">
 
-    <img src="assets/gallery/ethan-wycliffe-02.jpeg"
-         alt="Ethan Wycliffe — Photograph 2"
-         onclick="event.stopPropagation(); openLightbox(this)">
+            <div class="archive-photos">
 
-    <img src="assets/gallery/ethan-wycliffe-03.jpeg"
-         alt="Ethan Wycliffe — Photograph 3"
-         onclick="event.stopPropagation(); openLightbox(this)">
+              <img src="assets/gallery/Beau-Kensington.1.png" alt="Beau Kensington — Portrait 1" loading="lazy">
+              <img src="assets/gallery/Beau-Kensington.2.png" alt="Beau Kensington — Portrait 2" loading="lazy">
+              <img src="assets/gallery/Beau-Kensington.3.png" alt="Beau Kensington — Portrait 3" loading="lazy">
+              <img src="assets/gallery/Beau-Kensington.4.png" alt="Beau Kensington — Portrait 4" loading="lazy">
+              <img src="assets/gallery/Beau-Kensington.5.png" alt="Beau Kensington — Portrait 5" loading="lazy">
+              <img src="assets/gallery/Beau-Kensington.6.png" alt="Beau Kensington — Portrait 6" loading="lazy">
+              <img src="assets/gallery/Beau-Kensington.7.png" alt="Beau Kensington — Portrait 7" loading="lazy">
+              <img src="assets/gallery/Beau-Kensington.8.png" alt="Beau Kensington — Portrait 8" loading="lazy">
 
-    <img src="assets/gallery/ethan-wycliffe-04.jpeg"
-         alt="Ethan Wycliffe — Photograph 4"
-         onclick="event.stopPropagation(); openLightbox(this)">
+              <img src="assets/gallery/Beau%20and%20friends.png" alt="Beau Kensington with friends" loading="lazy">
+              <img src="assets/gallery/Joshua%20Beau's%20friend.png" alt="Joshua — Beau's friend" loading="lazy">
+              <img src="assets/gallery/Katherine%20Beau's%20friend.png" alt="Katherine — Beau's friend" loading="lazy">
+              <img src="assets/gallery/Melinda%20Beau's%20friend.png" alt="Melinda — Beau's friend" loading="lazy">
 
-    <img src="assets/gallery/ethan-wycliffe-05.png"
-         alt="Ethan Wycliffe — Photograph 5"
-         onclick="event.stopPropagation(); openLightbox(this)">
-  </div>
+              <img src="assets/gallery/Beau's%20dad.png" alt="Beau Kensington's father" loading="lazy">
+              <img src="assets/gallery/Beau's%20mom.png" alt="Beau Kensington's mother" loading="lazy">
+              <img src="assets/gallery/Beau's%20siblings.png" alt="Beau Kensington's siblings" loading="lazy">
 
-  <button class="archive-folder" onclick="toggleArchive(this)" aria-expanded="false">
-    <span class="folder-tab"></span>
-    <span class="folder-title">Ethan Wycliffe</span>
-    <span class="folder-subtitle">HOUSE WYCLIFFE · PERSONAL ARCHIVE</span>
-    <span class="folder-count">05 PHOTOGRAPHS</span>
-    <span class="folder-open">OPEN ARCHIVE</span>
-  </button>
+            </div>
 
-</article>
+            <button class="archive-folder" type="button" aria-expanded="false">
 
+              <span class="folder-tab"></span>
+              <span class="folder-title">Beau Kensington</span>
+              <span class="folder-subtitle">HOUSE KENSINGTON · PERSONAL ARCHIVE</span>
+              <span class="folder-count">15 PHOTOGRAPHS</span>
+              <span class="folder-open">OPEN ARCHIVE</span>
+
+            </button>
+
+          </article>
+
+        </div>
+
+      </section>
 
       <div class="gallery-divider">✦ ♛ ✦</div>
 
+      <!-- =================================
+           DISTRICT II — MOONLIT CHRONICLES
+      ================================== -->
+
       <section class="gallery-collection">
+
         <div class="gallery-collection-heading">
           <span>DISTRICT II · ASHBOURNE</span>
           <h2>The Moonlit Chronicles</h2>
           <p>Born into legacies they might have chosen.</p>
         </div>
 
-        <!-- CHARACTER COLLECTION: Replace the placeholders with portraits. -->
-        <article class="character-gallery">
-          <div class="character-heading">
-            <h3>Character Name</h3>
-            <span>House / Family Name</span>
-          </div>
+        <div class="character-grid">
 
-          <div class="gallery-track">
-            <div class="gallery-empty">Portrait I<br>Awaiting archival record</div>
-            <div class="gallery-empty">Portrait II<br>Awaiting archival record</div>
-            <div class="gallery-empty">Portrait III<br>Awaiting archival record</div>
-          </div>
+          <!-- ETHAN WYCLIFFE -->
 
-          <p class="gallery-caption">A private collection of portraits.</p>
-        </article>
+          <article class="character-gallery archive-card">
+
+            <div class="archive-photos">
+
+              <img src="assets/gallery/ethan-wycliffe-01.jpeg" alt="Ethan Wycliffe — Photograph 1" loading="lazy">
+              <img src="assets/gallery/ethan-wycliffe-02.jpeg" alt="Ethan Wycliffe — Photograph 2" loading="lazy">
+              <img src="assets/gallery/ethan-wycliffe-03.jpeg" alt="Ethan Wycliffe — Photograph 3" loading="lazy">
+              <img src="assets/gallery/ethan-wycliffe-04.jpeg" alt="Ethan Wycliffe — Photograph 4" loading="lazy">
+              <img src="assets/gallery/ethan-wycliffe-05.png" alt="Ethan Wycliffe — Photograph 5" loading="lazy">
+
+            </div>
+
+            <button class="archive-folder" type="button" aria-expanded="false">
+
+              <span class="folder-tab"></span>
+              <span class="folder-title">Ethan Wycliffe</span>
+              <span class="folder-subtitle">HOUSE WYCLIFFE · PERSONAL ARCHIVE</span>
+              <span class="folder-count">05 PHOTOGRAPHS</span>
+              <span class="folder-open">OPEN ARCHIVE</span>
+
+            </button>
+
+          </article>
+
+        </div>
 
       </section>
+
+      <!-- =================================
+           FOOTER
+      ================================== -->
 
       <footer class="gallery-footer">
         <p>Not every portrait deserves to be remembered.</p>
@@ -552,57 +558,110 @@
 
   </div>
 
-  <div class="gallery-lightbox" id="galleryLightbox">
-    <button id="closeLightbox" aria-label="Close image">×</button>
+  <!-- =================================
+       IMAGE LIGHTBOX
+  ================================== -->
+
+  <div
+    class="gallery-lightbox"
+    id="galleryLightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Enlarged photograph">
+
+    <button id="closeLightbox" type="button" aria-label="Close image">×</button>
     <img id="lightboxImage" src="" alt="Enlarged portrait">
+
   </div>
 
+  <!-- =================================
+       JAVASCRIPT
+  ================================== -->
+
   <script>
+
+    /* MOBILE NAVIGATION */
+
     const menuToggle = document.getElementById("menuToggle");
     const mainNav = document.getElementById("mainNav");
 
     if (menuToggle && mainNav) {
       menuToggle.addEventListener("click", () => {
         const isOpen = mainNav.classList.toggle("open");
+
         menuToggle.setAttribute("aria-expanded", isOpen);
         menuToggle.textContent = isOpen ? "✕" : "☰";
       });
     }
 
+
+    /* ARCHIVE FOLDERS */
+
+    document.querySelectorAll(".archive-folder").forEach(folder => {
+
+      folder.addEventListener("click", () => {
+
+        const archive = folder.closest(".archive-card");
+        const isOpen = archive.classList.toggle("is-open");
+
+        folder.setAttribute("aria-expanded", isOpen);
+
+      });
+
+    });
+
+
+    /* IMAGE LIGHTBOX */
+
     const lightbox = document.getElementById("galleryLightbox");
     const lightboxImage = document.getElementById("lightboxImage");
     const closeLightbox = document.getElementById("closeLightbox");
 
-    document.querySelectorAll(".gallery-track img").forEach(image => {
+    document.querySelectorAll(".archive-photos img").forEach(image => {
+
       image.addEventListener("click", () => {
+
         lightboxImage.src = image.src;
+        lightboxImage.alt = image.alt;
         lightbox.classList.add("active");
+
       });
+
     });
 
+
     function closeGalleryLightbox() {
+
       lightbox.classList.remove("active");
       lightboxImage.src = "";
+
     }
+
 
     closeLightbox.addEventListener("click", closeGalleryLightbox);
 
+
     lightbox.addEventListener("click", event => {
-      if (event.target === lightbox) closeGalleryLightbox();
+
+      if (event.target === lightbox) {
+        closeGalleryLightbox();
+      }
+
     });
+
 
     document.addEventListener("keydown", event => {
-      if (event.key === "Escape") closeGalleryLightbox();
+
+      if (event.key === "Escape") {
+        closeGalleryLightbox();
+      }
+
     });
 
-    
-function toggleArchive(button) {
-  const archive = button.closest('.archive-card');
-  const isOpen = archive.classList.toggle('is-open');
-
-  button.setAttribute('aria-expanded', isOpen);
-}
   </script>
+
+</body>
+</html>
 
 </body>
 </html>
